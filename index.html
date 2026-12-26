@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Meine Lesewerkstatt</title>
-<meta name="claude:search" content="Private Datei- und Lese-App auf Deutsch im Stil eines E-Book-Readers. Man legt eigene PDF-, EPUB-, Word- und Textdateien in Ordner, merkt Favoriten, scannt Seiten, liest scrollend oder seitenweise und lernt mit Karteikarten. Schwarze Oberfläche mit orangem Akzent und papierfarbener Leseansicht.">
+<meta name="claude:search" content="Private Datei- und Lese-App auf Deutsch im Stil eines E-Book-Readers. Man legt eigene PDF-, EPUB-, Word- und Textdateien in Ordner, merkt Favoriten, scannt Seiten, liest wie auf einer Webseite oder seitenweise und lernt mit Karteikarten. Schwarze Oberfläche mit orangem Akzent und heller Leseansicht.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -34,6 +34,7 @@
     <div id="pdf" hidden tabindex="0"></div>
     <div id="dim"></div>
   </div>
+  <div id="addr"><button data-act="close" aria-label="Zurück zu den Dateien"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="ab" data-act="addr"><span id="an"></span></button><button data-act="menu" aria-label="Menü"><svg viewBox="0 0 24 24"><path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="3.2"/></svg></button></div>
   <div id="bar">
     <div class="nm"><svg viewBox="0 0 24 24"><path d="M6 3h8l5 5v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2zM14 3v5h5M8 13h7M8 17h5"/></svg><div><b id="rtitle"></b><small id="rpos"></small></div></div>
     <div class="track" id="rt"><i></i></div>
