@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>Meine Lesewerkstatt</title>
-<meta name="claude:search" content="Private Lese- und Lern-App auf Deutsch im Stil eines E-Book-Readers. Man legt eigene Texte, EPUB-, PDF- und Word-Dateien in ein Regal, liest sie seitenweise oder scrollend in wählbarem Layout, markiert Stellen und lernt mit Karteikarten. Blaue Bibliothek mit farbigen, technisch gezeichneten Buchcovern.">
+<meta name="claude:search" content="Private Datei- und Lese-App auf Deutsch im Stil eines E-Book-Readers. Man legt eigene PDF-, EPUB-, Word- und Textdateien in Ordner, merkt Favoriten, scannt Seiten, liest scrollend oder seitenweise und lernt mit Karteikarten. Schwarze Oberfläche mit orangem Akzent und papierfarbener Leseansicht.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Lesewerkstatt">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#2340c7">
+<meta name="theme-color" content="#000000">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
@@ -17,33 +17,32 @@
 </head>
 <body>
 <main id="lib">
-  <header class="top">
-    <div class="bar"><h1>Lesewerkstatt</h1><button class="ico" data-act="settings" aria-label="Sicherung und Hilfe"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button></div>
-    <div id="now"></div>
-  </header>
-  <section class="shelf">
-    <p id="preview" hidden>Vorschau zum Ausprobieren. Dauerhaft und offline speichert erst die App auf deinem Home-Bildschirm.</p>
-    <div class="find"><input id="q" type="search" placeholder="Titel suchen" aria-label="Titel suchen" autocomplete="off"><button class="ico" id="lv" data-act="libview"><svg viewBox="0 0 24 24"><path/></svg></button></div>
-    <div id="chips" class="chips"></div>
-    <div id="grid"></div>
-  </section>
-  <button id="add" data-act="add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Hinzufügen</button>
+  <header><button class="ico" id="up" data-act="up" aria-label="Zurück" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="lt">PDFs</h1><button class="ico" id="add" data-act="add" aria-label="Datei hinzufügen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 7.5v9M7.5 12h9"/></svg></button></header>
+  <p id="preview" hidden>Vorschau zum Ausprobieren. Dauerhaft speichert erst die App auf deinem Home-Bildschirm.</p>
+  <div class="find"><label id="ql"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="q" type="search" placeholder="Suchen" aria-label="Dateien suchen" autocomplete="off"></label><button class="ico" id="sort" data-act="sort" aria-label="Sortieren"><svg viewBox="0 0 24 24"><path d="M12 4v16M8 8l4-4 4 4M8 16l4 4 4-4"/></svg></button></div>
+  <div id="grid"></div>
 </main>
+<nav id="tabs">
+  <button data-act="tab" data-v="pdfs"><svg viewBox="0 0 24 24"><path d="M6 3h8l5 5v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2zM14 3v5h5"/></svg>PDFs</button>
+  <button data-act="tab" data-v="fav"><svg viewBox="0 0 24 24"><path d="M12 20.5C5 15.5 3 12.5 3 9a4.7 4.7 0 019-2 4.7 4.7 0 019 2c0 3.5-2 6.5-9 11.5z"/></svg>Favoriten</button>
+  <button data-act="tab" data-v="set"><svg viewBox="0 0 24 24"><path d="M10 2.8h4l.6 2.7 1.9 1.1 2.6-.9 2 3.5-2 1.8v2l2 1.8-2 3.5-2.6-.9-1.9 1.1-.6 2.7h-4l-.6-2.7-1.9-1.1-2.6.9-2-3.5 2-1.8v-2l-2-1.8 2-3.5 2.6.9 1.9-1.1z"/><circle cx="12" cy="12" r="3"/></svg>Settings</button>
+</nav>
 
 <div id="reader" hidden>
-  <div class="rbar" id="rtop">
-    <button class="ico" data-act="close" aria-label="Zurück zur Bibliothek"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <b id="rtitle"></b>
-    <button class="ico" data-act="bookmark" id="bm" aria-label="Lesezeichen"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button>
-    <button class="ico" data-act="toc" aria-label="Inhalt und Suche"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9"/></svg></button>
-    <button class="ico" data-act="type" id="aa" aria-label="Schrift und Farbe"><span>Aa</span></button>
+  <div id="sheetp">
+    <div id="view"><article id="text" lang="de"></article></div>
+    <div id="pdf" hidden tabindex="0"></div>
+    <div id="dim"></div>
   </div>
-  <div id="view"><article id="text" lang="de"></article></div>
-  <div id="pdf" hidden tabindex="0"></div>
-  <div class="rbar" id="rbot">
-    <button class="ico" data-act="prev" aria-label="Zurückblättern"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <div id="rpos"><div class="track"><i></i></div><span></span></div>
-    <button class="ico" data-act="next" aria-label="Weiterblättern"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div id="bar">
+    <div class="nm"><svg viewBox="0 0 24 24"><path d="M6 3h8l5 5v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2zM14 3v5h5M8 13h7M8 17h5"/></svg><div><b id="rtitle"></b><small id="rpos"></small></div></div>
+    <div class="track" id="rt"><i></i></div>
+    <div class="tools">
+      <button data-act="close"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Dateien</button>
+      <button data-act="toc"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9"/></svg>Inhalt</button>
+      <button data-act="bookmark" id="bm"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg>Merken</button>
+      <button data-act="type" id="aa"><span>Aa</span>Ansicht</button>
+    </div>
   </div>
   <div id="sel" hidden><button data-act="mark">Markieren</button></div>
 </div>
@@ -51,6 +50,7 @@
 <dialog id="dlg"><div class="sheet"><div class="shead"><h2 id="dt"></h2><button class="ico" data-act="dclose" aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="db"></div></div></dialog>
 <div id="toast" role="status"></div>
 <input id="file" type="file" multiple hidden accept=".epub,.pdf,.docx,.md,.markdown,.txt,.html,.htm,application/epub+zip,application/pdf,text/plain,text/markdown,text/html">
+<input id="cam" type="file" hidden accept="image/*" capture="environment">
 <input id="bfile" type="file" hidden accept=".json,application/json">
 <script src="vendor/marked.min.js"></script>
 <script src="vendor/purify.min.js"></script>
